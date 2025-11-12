@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alô Central - Meu Perfil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="header-logo">Alô Central</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">Usuário</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="novo-chamado.html" class="nav-link">Novo Chamado</a>
+                </li>
+                <li class="nav-item">
+                    <a href="perfil.html" class="nav-link active">Meu Perfil</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Meu Perfil</h2>
+                </div>
+                <form id="perfilForm">
+                    <div class="form-group">
+                        <label for="perfilName">Nome Completo *</label>
+                        <input type="text" id="perfilName" name="perfilName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perfilCpf">CPF *</label>
+                        <input type="text" id="perfilCpf" name="perfilCpf" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perfilEmail">E-mail *</label>
+                        <input type="email" id="perfilEmail" name="perfilEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perfilPhone">Telefone *</label>
+                        <input type="tel" id="perfilPhone" name="perfilPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perfilAddress">Endereço *</label>
+                        <input type="text" id="perfilAddress" name="perfilAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perfilPassword">Nova Senha (deixe em branco para não alterar)</label>
+                        <input type="password" id="perfilPassword" name="perfilPassword" placeholder="••••••••">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">Atualizar Dados</button>
+                        <button type="button" class="btn btn-danger" onclick="confirmarApagarConta()">Excluir Conta</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sistema de Transições (carregar primeiro) -->
+    <script src="js/transitions.js"></script>
+    
+    <!-- Utilitários base -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Componentes modulares (carregar na ordem) -->
+    <script src="js/components/header.js"></script>
+    <script src="js/components/menu.js"></script>
+    <script src="js/components/buttons.js"></script>
+    <script src="js/components/index.js"></script>
+    
+    <!-- Componentes principais (compatibilidade) -->
+    <script src="js/components.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/chamados.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Verificação de autenticação
+        (function() {
+            const logado = localStorage.getItem('logado');
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            
+            if (logado !== 'true' || !usuarioLogado) {
+                window.location.replace('index.html');
+                return;
+            }
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carregar dados do usuário
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                } catch (e) {
+                    window.location.replace('index.html');
+                    return;
+                }
+            }
+            
+            if (!user) {
+                user = DataManager.get('currentUser');
+            }
+            
+            if (!user) {
+                window.location.replace('index.html');
+                return;
+            }
+
+            // Preencher formulário
+            document.getElementById('perfilName').value = user.name || '';
+            document.getElementById('perfilCpf').value = user.cpf || '';
+            document.getElementById('perfilEmail').value = user.email || '';
+            document.getElementById('perfilPhone').value = user.phone || '';
+            document.getElementById('perfilAddress').value = user.address || '';
+
+            // Atualizar perfil
+            document.getElementById('perfilForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const rules = {
+                    perfilName: { required: true, minLength: 3 },
+                    perfilCpf: { required: true, cpf: true },
+                    perfilEmail: { required: true, email: true },
+                    perfilPhone: { required: true },
+                    perfilAddress: { required: true }
+                };
+                
+                if (!Validator.validateForm(e.target, rules)) {
+                    Toast.error('Por favor, corrija os erros no formulário');
+                    return;
+                }
+
+                // Atualizar dados do usuário
+                const users = DataManager.get('users') || [];
+                const userIndex = users.findIndex(u => u.id === user.id);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].name = document.getElementById('perfilName').value.trim();
+                    users[userIndex].cpf = document.getElementById('perfilCpf').value;
+                    users[userIndex].email = document.getElementById('perfilEmail').value.trim();
+                    users[userIndex].phone = document.getElementById('perfilPhone').value;
+                    users[userIndex].address = document.getElementById('perfilAddress').value.trim();
+                    
+                    const newPassword = document.getElementById('perfilPassword').value;
+                    if (newPassword && newPassword.length >= 6) {
+                        users[userIndex].password = newPassword;
+                    }
+                    
+                    DataManager.set('users', users);
+                    
+                    // Atualizar usuário logado
+                    const updatedUser = users[userIndex];
+                    localStorage.setItem('usuarioLogado', JSON.stringify(updatedUser));
+                    DataManager.set('currentUser', updatedUser);
+                    
+                    Toast.success('Dados atualizados com sucesso!');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                }
+            });
+        });
+
+        function confirmarApagarConta() {
+            if (typeof Components !== 'undefined' && Components.confirmAction) {
+                Components.confirmAction(
+                    'Tem certeza de que deseja apagar sua conta do sistema?<br><br>Esta ação não pode ser desfeita e todos os seus dados serão removidos.',
+                    () => {
+                        const usuarioLogado = localStorage.getItem('usuarioLogado');
+                        let user = null;
+                        if (usuarioLogado) {
+                            try {
+                                user = JSON.parse(usuarioLogado);
+                            } catch (e) {
+                                console.error('Erro:', e);
+                            }
+                        }
+                        
+                        if (user) {
+                            const users = DataManager.get('users') || [];
+                            const filteredUsers = users.filter(u => u.id !== user.id);
+                            DataManager.set('users', filteredUsers);
+                            
+                            // Remover sessão
+                            localStorage.removeItem('logado');
+                            localStorage.removeItem('usuarioLogado');
+                            DataManager.remove('currentUser');
+                            
+                            UI.mostrarMensagem('sucesso', 'Conta excluída com sucesso! 👋');
+                            setTimeout(() => {
+                                window.location.replace('index.html');
+                            }, 1500);
+                        }
+                    },
+                    'Excluir Conta'
+                );
+            } else {
+                // Fallback
+                if (confirm('Tem certeza de que deseja apagar sua conta do sistema?\n\nEsta ação não pode ser desfeita e todos os seus dados serão removidos.')) {
+                    const usuarioLogado = localStorage.getItem('usuarioLogado');
+                    let user = null;
+                    if (usuarioLogado) {
+                        try {
+                            user = JSON.parse(usuarioLogado);
+                        } catch (e) {
+                            console.error('Erro:', e);
+                        }
+                    }
+                    
+                    if (user) {
+                        const users = DataManager.get('users') || [];
+                        const filteredUsers = users.filter(u => u.id !== user.id);
+                        DataManager.set('users', filteredUsers);
+                        
+                        localStorage.removeItem('logado');
+                        localStorage.removeItem('usuarioLogado');
+                        DataManager.remove('currentUser');
+                        
+                        UI.mostrarMensagem('sucesso', 'Conta excluída com sucesso! 👋');
+                        setTimeout(() => {
+                            window.location.replace('index.html');
+                        }, 1500);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+

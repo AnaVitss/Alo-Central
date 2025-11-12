@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alô Central - Novo Chamado</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="header-logo">Alô Central</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">Usuário</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="novo-chamado.html" class="nav-link active">Novo Chamado</a>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html#chamados" class="nav-link">Meus Chamados</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Abrir Novo Chamado Técnico</h2>
+                </div>
+                <form id="novoChamadoForm">
+                    <div class="form-group">
+                        <label for="tipoServico">Tipo de Serviço *</label>
+                        <select id="tipoServico" name="tipoServico" required>
+                            <option value="">Selecione o tipo</option>
+                            <optgroup label="Hardware">
+                                <option value="Hardware - Troca de Componentes">Troca de Componentes (HD, SSD, RAM, Fonte)</option>
+                                <option value="Hardware - Limpeza e Manutenção">Limpeza e Manutenção Interna</option>
+                                <option value="Hardware - Reparo de Equipamentos">Reparo de Equipamentos (Monitor, Teclado, Mouse)</option>
+                                <option value="Hardware - Montagem/Desmontagem">Montagem/Desmontagem de Computadores</option>
+                                <option value="Hardware - Diagnóstico">Diagnóstico de Hardware</option>
+                            </optgroup>
+                            <optgroup label="Software">
+                                <option value="Software - Instalação/Atualização">Instalação/Atualização de Programas</option>
+                                <option value="Software - Formatação e Sistema">Formatação e Reinstalação de Sistema</option>
+                                <option value="Software - Remoção de Vírus">Remoção de Vírus e Malware</option>
+                                <option value="Software - Configuração de Rede">Configuração de Rede e Drivers</option>
+                                <option value="Software - Otimização">Otimização e Correção de Erros</option>
+                            </optgroup>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prioridade">Prioridade *</label>
+                        <select id="prioridade" name="prioridade" required>
+                            <option value="baixa">Baixa</option>
+                            <option value="média" selected>Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricaoProblema">Descrição Detalhada do Problema *</label>
+                        <textarea id="descricaoProblema" name="descricaoProblema" required placeholder="Descreva detalhadamente o problema técnico (ex: computador não liga, sistema travando, erro ao iniciar, etc.)..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="anexoChamado">Anexar Arquivo (opcional)</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="anexoChamado" name="anexoChamado" accept="image/*,.pdf,.doc,.docx" style="display: none;">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('anexoChamado').click()">
+                                <span>📎</span> Selecionar Arquivo
+                            </button>
+                            <span id="fileName" style="margin-left: 10px; color: var(--gray-600);"></span>
+                        </div>
+                        <small style="color: var(--gray-500); display: block; margin-top: 5px;">
+                            Formatos aceitos: Imagens, PDF, DOC, DOCX (máx. 5MB)
+                        </small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Registrar Chamado</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="navigationManager.goBack()">
+                            <span>Cancelar</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sistema de Transições (carregar primeiro) -->
+    <script src="js/transitions.js"></script>
+    
+    <!-- Utilitários base -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Componentes modulares (carregar na ordem) -->
+    <script src="js/components/header.js"></script>
+    <script src="js/components/menu.js"></script>
+    <script src="js/components/buttons.js"></script>
+    <script src="js/components/index.js"></script>
+    
+    <!-- Componentes principais (compatibilidade) -->
+    <script src="js/components.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/chamados.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Verificação de autenticação no início da página
+        (function() {
+            const logado = localStorage.getItem('logado');
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            
+            if (logado !== 'true' || !usuarioLogado) {
+                window.location.replace('index.html');
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(usuarioLogado);
+                if (user.type !== 'solicitante') {
+                    window.location.replace('index.html');
+                    return;
+                }
+            } catch (e) {
+                window.location.replace('index.html');
+                return;
+            }
+        })();
+        
+        // Upload de arquivo simulado
+        document.getElementById('anexoChamado')?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = file.name;
+                Toast.info('Arquivo selecionado: ' + file.name);
+            }
+        });
+    </script>
+</body>
+</html>
+

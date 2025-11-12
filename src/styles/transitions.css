@@ -1,0 +1,120 @@
+/* Transições de Página Otimizadas */
+
+.page-transition {
+  width: 100%;
+  min-height: 100%;
+}
+
+.page-transition-enter {
+  animation: pageEnter 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.page-transition-exit {
+  animation: pageExit 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Transições de elementos */
+.fade-in-fast {
+  animation: fadeInFast 0.2s ease-out forwards;
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up-fast {
+  animation: slideUpFast 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUpFast {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover transitions otimizadas */
+.btn,
+.card,
+.chamado-item {
+  transition: transform 0.15s ease-out, 
+              box-shadow 0.15s ease-out,
+              opacity 0.15s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.chamado-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Transições de lista (stagger) */
+.chamado-item {
+  animation: slideUpFast 0.3s ease-out backwards;
+}
+
+.chamado-item:nth-child(1) { animation-delay: 0.05s; }
+.chamado-item:nth-child(2) { animation-delay: 0.1s; }
+.chamado-item:nth-child(3) { animation-delay: 0.15s; }
+.chamado-item:nth-child(4) { animation-delay: 0.2s; }
+.chamado-item:nth-child(5) { animation-delay: 0.25s; }
+.chamado-item:nth-child(n+6) { animation-delay: 0.3s; }
+
+/* Otimização de renderização */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* GPU acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+

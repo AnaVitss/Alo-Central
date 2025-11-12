@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alô Central - Painel Administrativo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="header-logo">Alô Central</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">Usuário</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="admin.html" class="nav-link active">Relatórios</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-container">
+            <!-- Estatísticas -->
+            <div class="stats-grid" id="statsGrid">
+                <!-- Será preenchido pelo JavaScript -->
+            </div>
+
+            <!-- Chamados por Tipo -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Chamados por Tipo de Serviço</h2>
+                </div>
+                <div class="chamados-list" id="chamadosPorTipo">
+                    <!-- Será preenchido pelo JavaScript -->
+                </div>
+            </div>
+
+            <!-- Tabela de Chamados -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Todos os Chamados</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-primary btn-sm" onclick="adminManager.exportRelatorio('txt')">📄 TXT</button>
+                        <button class="btn btn-success btn-sm" onclick="adminManager.exportRelatorio('csv')">📊 Excel</button>
+                        <button class="btn btn-danger btn-sm" onclick="adminManager.exportRelatorio('pdf')">📑 PDF</button>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="adminSearch" placeholder="Buscar por status, tipo, solicitante...">
+                        <button class="btn btn-primary" onclick="performAdminSearch()">Pesquisar</button>
+                    </div>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="Recente">Recentes</button>
+                    <button class="filter-btn" data-filter="Em Andamento">Em Andamento</button>
+                    <button class="filter-btn" data-filter="Concluído">Concluídos</button>
+                </div>
+                <div class="table-container" id="tabelaChamados">
+                    <!-- Será preenchido pelo JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sistema de Transições (carregar primeiro) -->
+    <script src="js/transitions.js"></script>
+    
+    <!-- Utilitários base -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Componentes modulares (carregar na ordem) -->
+    <script src="js/components/header.js"></script>
+    <script src="js/components/menu.js"></script>
+    <script src="js/components/buttons.js"></script>
+    <script src="js/components/index.js"></script>
+    
+    <!-- Componentes principais (compatibilidade) -->
+    <script src="js/components.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/chamados.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Verificação de autenticação no início da página
+        (function() {
+            const logado = localStorage.getItem('logado');
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            
+            if (logado !== 'true' || !usuarioLogado) {
+                window.location.replace('index.html');
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(usuarioLogado);
+                if (user.type !== 'admin') {
+                    window.location.replace('index.html');
+                    return;
+                }
+            } catch (e) {
+                window.location.replace('index.html');
+                return;
+            }
+        })();
+        
+        function performAdminSearch() {
+            const termo = document.getElementById('adminSearch').value.toLowerCase().trim();
+            const chamados = DataManager.get('chamados') || [];
+            
+            let filtered = chamados;
+            if (termo) {
+                filtered = chamados.filter(c => 
+                    c.status.toLowerCase().includes(termo) ||
+                    c.tipo.toLowerCase().includes(termo) ||
+                    c.solicitante.toLowerCase().includes(termo) ||
+                    c.protocolo.toLowerCase().includes(termo)
+                );
+            }
+            
+            adminManager.renderTabelaChamados(filtered);
+        }
+
+        document.getElementById('adminSearch')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performAdminSearch();
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                const chamados = DataManager.get('chamados') || [];
+                let filtered = chamados;
+                
+                if (filter !== 'all') {
+                    filtered = chamados.filter(c => c.status === filter);
+                }
+                
+                adminManager.renderTabelaChamados(filtered);
+            });
+        });
+    </script>
+</body>
+</html>
+

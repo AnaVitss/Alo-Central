@@ -1,0 +1,2240 @@
+/* ============================================
+   ALÔ CENTRAL - ESTILOS PRINCIPAIS
+   ============================================ */
+
+/* Importar fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Reset e Variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   VARIÁVEIS CSS - DESIGN SYSTEM
+   ============================================ */
+:root {
+    /* Cores Principais - Tema Azul e Branco */
+    --primary-blue: #2563eb;        /* Azul principal - botões e links */
+    --secondary-blue: #3b82f6;      /* Azul secundário - hover e destaques */
+    --light-blue: #dbeafe;          /* Azul claro - fundos suaves */
+    --dark-blue: #1e40af;           /* Azul escuro - hover de botões */
+    
+    /* Cores Neutras */
+    --white: #ffffff;               /* Branco puro - fundos de cards */
+    --gray-50: #f9fafb;             /* Cinza muito claro - fundos alternativos */
+    --gray-100: #f3f4f6;            /* Cinza claro - bordas e separadores */
+    --gray-200: #e5e7eb;            /* Cinza médio-claro - bordas */
+    --gray-300: #d1d5db;            /* Cinza médio - placeholders */
+    --gray-400: #9ca3af;            /* Cinza médio-escuro - textos secundários */
+    --gray-500: #6b7280;            /* Cinza - textos desabilitados */
+    --gray-600: #4b5563;            /* Cinza escuro - textos secundários */
+    --gray-700: #374151;            /* Cinza muito escuro - labels */
+    --gray-800: #1f2937;            /* Cinza quase preto - textos principais */
+    --gray-900: #111827;            /* Preto suave - títulos */
+    
+    /* Cores de Status */
+    --success: #10b981;             /* Verde - sucesso */
+    --warning: #f59e0b;             /* Amarelo - avisos */
+    --danger: #ef4444;              /* Vermelho - erros e ações destrutivas */
+    
+    /* Sombras - Hierarquia Visual */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);                    /* Sombra muito leve */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);  /* Sombra padrão */
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);  /* Sombra média */
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);  /* Sombra grande */
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);              /* Sombra extra grande */
+    
+    /* Bordas e Raio */
+    --radius-sm: 6px;               /* Raio pequeno - badges, tags */
+    --radius: 8px;                  /* Raio padrão - botões, inputs */
+    --radius-md: 12px;              /* Raio médio - cards */
+    --radius-lg: 16px;              /* Raio grande - modais */
+    --radius-full: 9999px;          /* Raio completo - avatares, botões circulares */
+    
+    /* Transições e Animações */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);       /* Transição rápida */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);            /* Transição padrão */
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);      /* Transição lenta */
+    
+    /* Espaçamentos - Sistema de Grid 8px */
+    --spacing-xs: 4px;               /* Espaçamento extra pequeno */
+    --spacing-sm: 8px;               /* Espaçamento pequeno */
+    --spacing-md: 16px;              /* Espaçamento médio */
+    --spacing-lg: 24px;              /* Espaçamento grande */
+    --spacing-xl: 32px;              /* Espaçamento extra grande */
+    --spacing-2xl: 40px;             /* Espaçamento 2x extra grande */
+    --spacing-3xl: 48px;             /* Espaçamento 3x extra grande */
+    
+    /* Larguras Máximas - Centralização */
+    --max-width-sm: 640px;           /* Largura máxima pequena - formulários */
+    --max-width-md: 768px;           /* Largura máxima média */
+    --max-width-lg: 1024px;          /* Largura máxima grande */
+    --max-width-xl: 1280px;          /* Largura máxima extra grande - conteúdo principal */
+    --max-width-2xl: 1400px;         /* Largura máxima 2x extra grande - dashboard */
+    
+    /* Alturas Mínimas - Acessibilidade */
+    --min-touch: 44px;               /* Altura mínima para toque - botões e links */
+}
+
+/* ============================================
+   RESET E BASE
+   ============================================ */
+body {
+    /* Tipografia */
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;                 /* Tamanho base da fonte */
+    line-height: 1.6;                /* Altura da linha para legibilidade */
+    color: var(--gray-800);           /* Cor do texto principal */
+    
+    /* Visual */
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+    background-attachment: fixed;      /* Fixa o gradiente ao rolar */
+    min-height: 100vh;                /* Altura mínima da viewport */
+    
+    /* Suavização de fonte */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    
+    /* Espaçamento padrão */
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   CONTAINER DE AUTENTICAÇÃO - ELEGANTE E CENTRALIZADO
+   ============================================ */
+.auth-container {
+    /* Layout flexível centralizado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+    
+    /* Animação de entrada suave */
+    opacity: 0;
+    animation: fadeInScale 0.5s ease-out forwards;
+}
+
+/* Animação elegante para container de autenticação */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.auth-card {
+    /* Visual elegante */
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--gray-100);
+    
+    /* Dimensões */
+    width: 100%;
+    max-width: 450px;
+    
+    /* Espaçamento interno generoso e simétrico */
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+    
+    /* Animação de entrada elegante */
+    animation: slideUpFade 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+    
+    /* Centralização do conteúdo */
+    text-align: center;
+    
+    /* Transição suave para hover */
+    transition: var(--transition);
+}
+
+/* Animação elegante de entrada para card de autenticação */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Efeito hover sutil no card de autenticação */
+.auth-card:hover {
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Animação fadeInUp melhorada (mantida para compatibilidade) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.logo {
+    font-size: 2.5rem;               /* 40px */
+    font-weight: 700;                /* Bold */
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Tabs - Navegação entre Login e Cadastro */
+.auth-tabs {
+    display: flex;
+    gap: 0;                          /* Sem gap para bordas contínuas */
+    margin-bottom: var(--spacing-2xl);
+    border-bottom: 2px solid var(--gray-200);
+    width: 100%;
+}
+
+.tab-btn {
+    /* Layout */
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    
+    /* Visual */
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    
+    /* Tipografia */
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    font-family: 'Poppins', sans-serif;
+    
+    /* Interatividade */
+    cursor: pointer;
+    transition: var(--transition);
+    
+    /* Altura mínima para acessibilidade */
+    min-height: var(--min-touch);
+}
+
+.tab-btn.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+.tab-btn:hover {
+    color: var(--primary-blue);
+}
+
+/* Formulários */
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+/* ============================================
+   FORMULÁRIOS - LAYOUT SIMÉTRICO E CENTRALIZADO
+   ============================================ */
+.form-group {
+    /* Espaçamento consistente entre campos */
+    margin-bottom: var(--spacing-lg);
+    
+    /* Display block para labels e inputs ficarem empilhados */
+    display: block;
+}
+
+/* Labels - Alinhamento e Tipografia */
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--gray-700);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Inputs, Selects e Textareas - Design Consistente */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    /* Largura total do container */
+    width: 100%;
+    
+    /* Espaçamento interno simétrico */
+    padding: 12px 16px;
+    
+    /* Visual */
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    background: var(--white);
+    
+    /* Tipografia */
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: var(--gray-900);
+    line-height: 1.5;
+    
+    /* Transição suave */
+    transition: var(--transition);
+    
+    /* Box sizing para incluir padding na largura */
+    box-sizing: border-box;
+}
+
+/* Estados de foco - Feedback Visual */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background: var(--white);
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: var(--danger);
+}
+
+/* Textarea - Altura Mínima e Redimensionamento */
+.form-group textarea {
+    resize: vertical;                 /* Permite redimensionar apenas verticalmente */
+    min-height: 120px;                /* Altura mínima confortável */
+    max-height: 300px;                /* Altura máxima para evitar campos gigantes */
+    font-family: inherit;              /* Herda fonte do body */
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ============================================
+   BOTÕES - DESIGN MODERNO E ACESSÍVEL
+   ============================================ */
+.btn {
+    /* Dimensões mínimas para acessibilidade (44x44px) */
+    min-height: var(--min-touch);
+    min-width: var(--min-touch);
+    
+    /* Espaçamento interno simétrico */
+    padding: 12px 24px;
+    
+    /* Visual base */
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    
+    /* Tipografia */
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.5;
+    
+    /* Interatividade */
+    cursor: pointer;
+    transition: var(--transition);
+    
+    /* Layout */
+    display: inline-flex;            /* Flex para alinhar ícones */
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);           /* Espaço entre ícone e texto */
+    text-align: center;
+    text-decoration: none;
+    
+    /* Sombra sutil */
+    box-shadow: var(--shadow-sm);
+    
+    /* Evita seleção de texto */
+    user-select: none;
+    
+    /* Posicionamento relativo para elementos absolutos internos */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Botão Primary - Estados e Interações */
+.btn-primary {
+    background: var(--primary-blue);
+    color: var(--white);
+    width: 100%;                      /* Largura total em formulários */
+}
+
+.btn-primary:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:focus {
+    outline: 3px solid var(--light-blue);
+    outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+    background: var(--gray-300);
+    color: var(--gray-500);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: var(--gray-200);
+    color: var(--gray-800);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-300);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    width: auto;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   HEADER DO DASHBOARD - DESIGN SIMÉTRICO
+   ============================================ */
+.dashboard-header {
+    /* Visual */
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--gray-100);
+    
+    /* Espaçamento interno consistente */
+    padding: var(--spacing-lg) var(--spacing-xl);
+    
+    /* Posicionamento fixo no topo */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    
+    /* Transição suave */
+    transition: var(--transition);
+}
+
+.header-content {
+    /* Layout flexível e centralizado */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Largura máxima e centralização */
+    max-width: var(--max-width-2xl);
+    margin: 0 auto;
+    
+    /* Posicionamento relativo para elementos absolutos */
+    position: relative;
+    
+    /* Gap para espaçamento entre elementos */
+    gap: var(--spacing-lg);
+}
+
+/* Lado Esquerdo do Header - Logo */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.header-logo {
+    font-size: 1.5rem;               /* 24px */
+    font-weight: 700;                /* Bold */
+    color: var(--primary-blue);
+    letter-spacing: -0.5px;          /* Espaçamento de letras mais compacto */
+    margin: 0;                        /* Remove margem padrão */
+    line-height: 1.2;                /* Altura de linha compacta */
+}
+
+/* Lado Direito do Header - Usuário e Ações */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;                  /* Permite quebra de linha em telas pequenas */
+}
+
+/* Informações do Usuário - Alinhamento Perfeito */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.user-info:hover {
+    background: var(--gray-50);
+}
+
+.user-avatar {
+    /* Dimensões fixas e acessíveis */
+    width: 44px;                      /* Altura mínima de toque */
+    height: 44px;
+    min-width: 44px;                  /* Garante tamanho mínimo */
+    min-height: 44px;
+    
+    /* Visual */
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: var(--white);
+    
+    /* Layout */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Tipografia */
+    font-weight: 600;
+    font-size: 1.1rem;
+    
+    /* Sombra sutil */
+    box-shadow: var(--shadow-sm);
+    
+    /* Transição suave */
+    transition: var(--transition);
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+
+/* Botão de Logout - Estilo Secundário */
+.logout-btn {
+    /* Dimensões mínimas */
+    min-height: var(--min-touch);
+    padding: var(--spacing-sm) var(--spacing-md);
+    
+    /* Visual */
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    
+    /* Tipografia */
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    
+    /* Interatividade */
+    cursor: pointer;
+    transition: var(--transition);
+    
+    /* Layout */
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.logout-btn:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-300);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   MENU DE NAVEGAÇÃO - DESIGN MODERNO
+   ============================================ */
+.nav-menu {
+    /* Visual */
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    
+    /* Espaçamento interno */
+    padding: 0 var(--spacing-xl);
+    
+    /* Layout */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Transição suave */
+    transition: var(--transition);
+}
+
+.nav-list {
+    /* Layout flexível */
+    display: flex;
+    list-style: none;
+    gap: 0;                          /* Sem gap entre itens para bordas contínuas */
+    
+    /* Centralização e largura máxima */
+    max-width: var(--max-width-2xl);
+    margin: 0 auto;
+    width: 100%;
+    
+    /* Scroll horizontal em telas pequenas */
+    overflow-x: auto;
+    overflow-y: hidden;
+    
+    /* Remove scrollbar visual mas mantém funcionalidade */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-300) transparent;
+}
+
+.nav-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.nav-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.nav-list::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: var(--radius-full);
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    /* Layout flexível */
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    
+    /* Espaçamento interno simétrico */
+    padding: var(--spacing-md) var(--spacing-lg);
+    
+    /* Visual */
+    color: var(--gray-700);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    
+    /* Borda inferior para indicador ativo */
+    border-bottom: 3px solid transparent;
+    
+    /* Comportamento */
+    white-space: nowrap;             /* Evita quebra de linha */
+    position: relative;
+    
+    /* Transição suave */
+    transition: var(--transition);
+    
+    /* Altura mínima para acessibilidade */
+    min-height: var(--min-touch);
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.nav-label {
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+    background: var(--gray-50);
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+    background: var(--light-blue);
+    font-weight: 600;
+}
+
+.nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--primary-blue);
+    border-radius: 0 3px 3px 0;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL - CENTRALIZAÇÃO ELEGANTE
+   ============================================ */
+.main-container {
+    /* Largura máxima para centralização elegante */
+    max-width: var(--max-width-2xl);
+    
+    /* Centralização horizontal perfeita */
+    margin: 0 auto;
+    
+    /* Espaçamento interno generoso e simétrico */
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    
+    /* Flex para ocupar espaço disponível */
+    flex: 1;
+    
+    /* Garantir que o conteúdo não fique colado nas bordas */
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* Animação de entrada suave */
+    opacity: 0;
+    animation: slideInFromBottom 0.5s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+/* Animação de entrada do container principal */
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   CARDS - DESIGN ELEGANTE E CENTRALIZADO
+   ============================================ */
+.card {
+    /* Visual elegante */
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+    
+    /* Espaçamento interno generoso */
+    padding: var(--spacing-xl);
+    
+    /* Espaçamento externo consistente */
+    margin-bottom: var(--spacing-lg);
+    
+    /* Transição suave para todas as propriedades */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Posicionamento relativo para elementos absolutos */
+    position: relative;
+    
+    /* Overflow para bordas arredondadas */
+    overflow: hidden;
+    
+    /* Animação de entrada escalonada */
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out forwards;
+    animation-delay: 0.1s;
+}
+
+/* Efeito de brilho sutil no hover */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+/* Animação de entrada melhorada para cards */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efeito hover elegante nos cards */
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--primary-blue);
+    background: linear-gradient(to bottom, var(--white) 0%, var(--gray-50) 100%);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Cabeçalho do Card - Alinhamento Perfeito */
+.card-header {
+    /* Layout flexível */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    
+    /* Espaçamento */
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    
+    /* Separador visual */
+    border-bottom: 2px solid var(--gray-100);
+}
+
+/* Título do Card - Tipografia Consistente */
+.card-title {
+    font-size: 1.5rem;               /* 24px */
+    font-weight: 600;                /* Semi-bold */
+    color: var(--gray-900);          /* Cor escura para contraste */
+    margin: 0;                        /* Remove margem padrão */
+    line-height: 1.3;                /* Altura de linha compacta */
+}
+
+/* ============================================
+   GRID E LAYOUT
+   ============================================ */
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* ============================================
+   LISTA DE CHAMADOS
+   ============================================ */
+.chamados-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.chamado-item {
+    background: var(--gray-50);
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 20px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.chamado-item:hover {
+    border-color: var(--secondary-blue);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.chamado-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 12px;
+}
+
+.chamado-id {
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+.chamado-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-recente {
+    background: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+.status-aberto {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-andamento {
+    background: #dbeafe;
+    color: var(--primary-blue);
+}
+
+.status-concluido {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.status-cancelado {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.chamado-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-weight: 500;
+    color: var(--gray-900);
+}
+
+.chamado-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease-out;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--gray-600);
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
+}
+
+/* ============================================
+   CHAT
+   ============================================ */
+.chat-container {
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    background: var(--gray-50);
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: 70%;
+    word-wrap: break-word;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message.sent {
+    background: var(--primary-blue);
+    color: var(--white);
+    align-self: flex-end;
+}
+
+.message.received {
+    background: var(--white);
+    color: var(--gray-900);
+    border: 1px solid var(--gray-200);
+    align-self: flex-start;
+}
+
+.chat-input-container {
+    padding: 16px;
+    border-top: 2px solid var(--gray-200);
+    background: var(--white);
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+}
+
+/* ============================================
+   ESTATÍSTICAS - CARDS GRADIENTE ELEGANTES
+   ============================================ */
+.stats-grid {
+    /* Layout em grid responsivo e centralizado */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+    
+    /* Garantir espaçamento igual e centralização */
+    width: 100%;
+    max-width: 100%;
+    justify-items: center;
+}
+
+.stat-card {
+    /* Visual elegante com gradiente moderno */
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: var(--white);
+    
+    /* Espaçamento interno generoso e simétrico */
+    padding: var(--spacing-xl);
+    
+    /* Bordas e sombras elegantes */
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Transição suave para todas as propriedades */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Layout flexível para conteúdo */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+    
+    /* Largura total do grid item */
+    width: 100%;
+    max-width: 100%;
+    
+    /* Posicionamento relativo para elementos absolutos */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho sutil no hover dos cards de estatística */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stat-value {
+    font-size: 2.5rem;               /* 40px */
+    font-weight: 700;                 /* Bold */
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================
+   TABELA
+   ============================================ */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--gray-100);
+}
+
+th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--gray-700);
+    border-bottom: 2px solid var(--gray-200);
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+tr:hover {
+    background: var(--gray-50);
+}
+
+/* ============================================
+   BUSCA E FILTROS
+   ============================================ */
+.search-container {
+    margin-bottom: 24px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--secondary-blue);
+    color: var(--primary-blue);
+}
+
+.filter-btn.active {
+    background: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+/* ============================================
+   TOAST (NOTIFICAÇÕES)
+   ============================================ */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--white);
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 400px;
+    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 4px solid;
+    position: relative;
+    overflow: hidden;
+}
+
+.toast::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.2;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.toast.success {
+    border-left-color: var(--success);
+    background: linear-gradient(to right, #d1fae5 0%, var(--white) 10%);
+}
+
+.toast.success::before {
+    background: var(--success);
+}
+
+.toast.error {
+    border-left-color: var(--danger);
+    background: linear-gradient(to right, #fee2e2 0%, var(--white) 10%);
+}
+
+.toast.error::before {
+    background: var(--danger);
+}
+
+.toast.warning {
+    border-left-color: var(--warning);
+    background: linear-gradient(to right, #fef3c7 0%, var(--white) 10%);
+}
+
+.toast.warning::before {
+    background: var(--warning);
+}
+
+.toast.info {
+    border-left-color: var(--primary-blue);
+    background: linear-gradient(to right, var(--light-blue) 0%, var(--white) 10%);
+}
+
+.toast.info::before {
+    background: var(--primary-blue);
+}
+
+.toast-icon {
+    font-size: 1.5rem;
+}
+
+.toast-message {
+    flex: 1;
+    font-weight: 500;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.toast-close:hover {
+    background: var(--gray-100);
+}
+
+/* ============================================
+   FEEDBACK (ESTRELAS)
+   ============================================ */
+.rating-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 10px;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.star {
+    color: var(--gray-300);
+    transition: var(--transition);
+}
+
+.star:hover,
+.star.active {
+    color: #fbbf24;
+}
+
+.star.hover {
+    color: #fcd34d;
+}
+
+/* ============================================
+   VERIFICAÇÃO SMS
+   ============================================ */
+.sms-verification {
+    text-align: center;
+}
+
+.sms-code-input {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.sms-code-input input {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+}
+
+.sms-code-input input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 30px 20px;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .dashboard-header {
+        padding: 15px 20px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-container {
+        padding: 20px;
+    }
+
+    .nav-list {
+        padding: 0;
+    }
+
+    .nav-link {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .chamado-info {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 24px;
+        margin: 20px;
+    }
+
+    .toast {
+        min-width: auto;
+        width: calc(100% - 40px);
+    }
+}
+
+/* ============================================
+   HISTÓRICO DE AÇÕES
+   ============================================ */
+.historico-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+    background: var(--gray-50);
+    border-radius: 8px;
+}
+
+.historico-item {
+    background: var(--white);
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-blue);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.historico-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateX(4px);
+}
+
+.historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.historico-data {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+.historico-usuario {
+    font-size: 0.85rem;
+    color: var(--primary-blue);
+    font-weight: 600;
+    background: var(--light-blue);
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.historico-acao {
+    color: var(--gray-900);
+    margin-bottom: 6px;
+}
+
+.historico-detalhes {
+    color: var(--gray-700);
+    font-size: 0.9rem;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--gray-200);
+}
+
+/* ============================================
+   UPLOAD DE ARQUIVO
+   ============================================ */
+.file-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 2px dashed var(--gray-300);
+    border-radius: 8px;
+    background: var(--gray-50);
+    transition: var(--transition);
+}
+
+.file-upload-container:hover {
+    border-color: var(--secondary-blue);
+    background: var(--light-blue);
+}
+
+.file-upload-container button {
+    margin: 0;
+}
+
+/* ============================================
+   GRÁFICOS SIMPLES
+   ============================================ */
+.chart-container {
+    padding: 20px;
+    background: var(--white);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.chart-label {
+    min-width: 120px;
+    font-size: 0.9rem;
+    color: var(--gray-700);
+}
+
+.chart-bar-container {
+    flex: 1;
+    height: 24px;
+    background: var(--gray-200);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.chart-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+    border-radius: 12px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   LOADER / SKELETON
+   ============================================ */
+.loader {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--gray-200);
+    border-top-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+    height: 16px;
+    margin-bottom: 8px;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 60%;
+    margin-bottom: 16px;
+}
+
+/* ============================================
+   ÍCONES SVG
+   ============================================ */
+.icon {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ============================================
+   ANIMAÇÕES E TRANSIÇÕES
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   TRANSIÇÕES DE PÁGINA - SISTEMA ELEGANTE
+   ============================================ */
+
+/* Estado inicial - página carregando */
+body {
+    opacity: 0;
+    animation: pageFadeIn 0.4s ease-out forwards;
+}
+
+/* Animação de entrada da página */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de saída da página (aplicada via JS) */
+@keyframes pageFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Classe para transição de saída */
+body.page-exiting {
+    animation: pageFadeOut 0.3s ease-in forwards;
+}
+
+/* Delay escalonado para múltiplos cards (aplicado na definição principal) */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(n+6) { animation-delay: 0.6s; }
+
+.chamado-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+.modal.active {
+    animation: fadeIn 0.2s ease-in;
+}
+
+.modal-content {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Hover effects melhorados */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.chamado-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Transições suaves em links */
+a {
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--secondary-blue);
+}
+
+/* Animação de loading para botões */
+.btn.loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.btn-primary.loading::after {
+    border-top-color: var(--white);
+}
+
+.btn-secondary.loading::after {
+    border-top-color: var(--gray-700);
+}
+
+/* Container de botão voltar */
+.back-button-container {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+/* Ações de formulário */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+@media (max-width: 480px) {
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   UTILITÁRIOS
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   BREADCRUMB NAVIGATION
+   ============================================ */
+.breadcrumb {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    color: var(--gray-600);
+}
+
+.breadcrumb-item:not(:last-child)::after {
+    content: '›';
+    margin-left: 8px;
+    color: var(--gray-400);
+    font-weight: 600;
+}
+
+.breadcrumb-item a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+    color: var(--dark-blue);
+}
+
+.breadcrumb-item.active {
+    color: var(--gray-900);
+    font-weight: 600;
+}
+
+/* ============================================
+   MENU HAMBURGUER (MOBILE)
+   ============================================ */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 101;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--primary-blue);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Animação de shake para erros */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Mensagens de erro em campos */
+.form-group .error {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.error-message::before {
+    content: '⚠';
+    font-size: 1rem;
+}
+
+/* Modal footer */
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.modal-body {
+    padding: 20px 0;
+}
+
+/* ============================================
+   RESPONSIVIDADE MELHORADA
+   ============================================ */
+@media (max-width: 768px) {
+    .nav-menu {
+        padding: 0 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-right: 12px;
+    }
+
+    .nav-list {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        box-shadow: var(--shadow-xl);
+        flex-direction: column;
+        padding: 20px 0;
+        transition: left 0.3s ease;
+        z-index: 100;
+        overflow-y: auto;
+    }
+
+    .nav-list.active {
+        left: 0;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--gray-100);
+        border-left: none;
+        border-radius: 0;
+    }
+
+    .nav-link.active {
+        border-left: 4px solid var(--primary-blue);
+        background: var(--light-blue);
+    }
+
+    .nav-link.active::before {
+        display: none;
+    }
+    .dashboard-header {
+        padding: 16px 20px;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-logo {
+        font-size: 1.25rem;
+    }
+
+    .nav-menu {
+        padding: 0 20px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-link {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .nav-icon {
+        font-size: 1rem;
+    }
+
+    .main-container {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+
+    .chamado-info {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .breadcrumb-list {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 24px;
+    }
+
+    .modal-content {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+

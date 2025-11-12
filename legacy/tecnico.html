@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alô Central - Painel do Técnico</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="header-logo">Alô Central</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">Usuário</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="tecnico.html" class="nav-link active">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="tecnico.html#chamados" class="nav-link">Meus Chamados</a>
+                </li>
+                <li class="nav-item">
+                    <a href="perfil.html" class="nav-link">Meu Perfil</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-container">
+            <!-- Estatísticas -->
+            <div class="stats-grid" id="statsGrid">
+                <!-- Será preenchido pelo JavaScript -->
+            </div>
+
+            <!-- Chamados Disponíveis -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Chamados Disponíveis</h2>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchDisponiveis" placeholder="Buscar por protocolo, tipo, solicitante...">
+                        <button class="btn btn-primary" onclick="buscarDisponiveis()">Pesquisar</button>
+                    </div>
+                </div>
+                <div class="chamados-list" id="disponiveisList">
+                    <!-- Será preenchido pelo JavaScript -->
+                </div>
+            </div>
+
+            <!-- Meus Chamados -->
+            <div class="card" id="meusChamadosCard" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Meus Chamados</h2>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchMeusChamados" placeholder="Buscar por protocolo, status, tipo...">
+                        <button class="btn btn-primary" onclick="buscarMeusChamados()">Pesquisar</button>
+                    </div>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="andamento">Em Andamento</button>
+                    <button class="filter-btn" data-filter="concluidos">Concluídos</button>
+                </div>
+                <div class="chamados-list" id="meusChamadosList">
+                    <!-- Será preenchido pelo JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sistema de Transições (carregar primeiro) -->
+    <script src="js/transitions.js"></script>
+    
+    <!-- Utilitários base -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Componentes modulares (carregar na ordem) -->
+    <script src="js/components/header.js"></script>
+    <script src="js/components/menu.js"></script>
+    <script src="js/components/buttons.js"></script>
+    <script src="js/components/index.js"></script>
+    
+    <!-- Componentes principais (compatibilidade) -->
+    <script src="js/components.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/chamados.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Verificação de autenticação no início da página
+        (function() {
+            const logado = localStorage.getItem('logado');
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            
+            if (logado !== 'true' || !usuarioLogado) {
+                window.location.replace('index.html');
+                return;
+            }
+            
+            try {
+                const user = JSON.parse(usuarioLogado);
+                if (user.type !== 'prestador') {
+                    window.location.replace('index.html');
+                    return;
+                }
+            } catch (e) {
+                window.location.replace('index.html');
+                return;
+            }
+        })();
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carregar usuário do localStorage
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                } catch (e) {
+                    window.location.replace('index.html');
+                    return;
+                }
+            }
+            
+            // Fallback para DataManager
+            if (!user) {
+                user = DataManager.get('currentUser');
+            }
+            
+            if (!user || user.type !== 'prestador') {
+                window.location.replace('index.html');
+                return;
+            }
+
+            loadTecnicoDashboard();
+
+            // Verificar hash
+            if (window.location.hash === '#chamados') {
+                document.getElementById('meusChamadosCard').style.display = 'block';
+                loadMeusChamados();
+            }
+        });
+
+        /**
+         * Carrega o dashboard do técnico com chamados disponíveis e estatísticas
+         */
+        function loadTecnicoDashboard() {
+            console.log('🔍 Carregando dashboard do técnico...');
+            
+            // Carregar usuário do localStorage
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                    console.log('✅ Usuário carregado:', user);
+                } catch (e) {
+                    console.error('❌ Erro ao carregar usuário:', e);
+                }
+            }
+            if (!user) {
+                user = DataManager.get('currentUser');
+                console.log('⚠️ Usuário do DataManager:', user);
+            }
+            
+            if (!user) {
+                console.error('❌ Usuário não encontrado!');
+                Toast.error('Erro ao carregar dados do usuário');
+                return;
+            }
+            
+            // Verificar se o usuário tem serviceType definido
+            if (!user.serviceType) {
+                console.warn('⚠️ Usuário prestador sem serviceType definido. Usando padrão.');
+                user.serviceType = 'Hardware - Diagnóstico';
+            }
+            
+            console.log('👤 Usuário:', user.name, '| ServiceType:', user.serviceType);
+            
+            // Carregar TODOS os chamados do localStorage
+            const todosChamadosStorage = DataManager.get('chamados') || [];
+            console.log('📋 Total de chamados no storage:', todosChamadosStorage.length);
+            console.log('📋 Chamados:', todosChamadosStorage);
+            
+            // Recarregar chamados no manager para garantir dados atualizados
+            chamadosManager.chamados = chamadosManager.loadChamados();
+            chamadosManager.saveChamados(); // Garantir que estão salvos
+            console.log('📋 Chamados no manager:', chamadosManager.chamados.length);
+            console.log('📋 Lista completa de chamados:', chamadosManager.chamados);
+            
+            // Carregar TODOS os chamados do sistema (mesmo que admin e cliente veem)
+            const todosChamadosSistema = chamadosManager.chamados || chamadosManager.loadChamados();
+            console.log('📋 Total de chamados no sistema:', todosChamadosSistema.length);
+            
+            // Filtrar chamados disponíveis (Aberto, não atribuídos, compatíveis com categoria do técnico)
+            const disponiveis = todosChamadosSistema.filter(c => {
+                const statusNormalizado = c.status === 'Recente' || c.status === 'Em Aberto' ? 'Aberto' : c.status;
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                
+                // Deve estar aberto e não atribuído
+                if (statusNormalizado !== 'Aberto' || tecnicoId) {
+                    return false;
+                }
+                
+                // Se técnico tem serviceType, filtrar por categoria
+                if (user.serviceType) {
+                    const chamadoTipo = c.tipo || (c.tipoDetalhado ? (c.tipoDetalhado.includes('Hardware') ? 'hardware' : 'software') : 'hardware');
+                    const userServiceCategory = user.serviceType.split(' - ')[0].trim().toLowerCase();
+                    return userServiceCategory === chamadoTipo;
+                }
+                
+                // Se não tem serviceType, mostrar todos
+                return true;
+            });
+            console.log('📋 Chamados disponíveis:', disponiveis.length);
+            
+            // Chamados em andamento atribuídos a este técnico (de TODOS os chamados do sistema)
+            const emAndamento = todosChamadosSistema.filter(c => {
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                const statusNormalizado = c.status === 'Em Andamento' ? 'Em andamento' : c.status;
+                return tecnicoId === user.id && statusNormalizado === 'Em andamento';
+            });
+            console.log('📋 Chamados em andamento:', emAndamento.length);
+            
+            // Chamados concluídos atribuídos a este técnico (de TODOS os chamados do sistema)
+            const concluidos = todosChamadosSistema.filter(c => {
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                return tecnicoId === user.id && c.status === 'Concluído';
+            });
+            console.log('📋 Chamados concluídos:', concluidos.length);
+
+            // Estatísticas
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${disponiveis.length}</div>
+                    <div class="stat-label">Chamados Disponíveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${emAndamento.length}</div>
+                    <div class="stat-label">Em Andamento</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${concluidos.length}</div>
+                    <div class="stat-label">Concluídos</div>
+                </div>
+            `;
+
+            // Chamados disponíveis - renderizar diretamente
+            const disponiveisList = document.getElementById('disponiveisList');
+            if (!disponiveisList) {
+                console.error('❌ Container disponiveisList não encontrado!');
+                return;
+            }
+            
+            if (disponiveis.length > 0) {
+                console.log('✅ Renderizando', disponiveis.length, 'chamados disponíveis');
+                console.log('📋 Lista de disponíveis:', disponiveis.map(c => `${c.protocolo} - ${c.tipo}`));
+                
+                // Renderizar usando o método do manager
+                const html = chamadosManager.renderChamadosList(disponiveis, 'prestador', 'chamadosListTemp');
+                console.log('📄 HTML gerado:', html.substring(0, 200) + '...');
+                
+                if (html && html.trim().length > 0) {
+                    disponiveisList.innerHTML = html;
+                    console.log('✅ Chamados renderizados com sucesso');
+                } else {
+                    console.error('❌ HTML vazio retornado!');
+                    disponiveisList.innerHTML = 
+                        '<p class="text-center" style="padding: 40px; color: var(--gray-600);">Erro ao renderizar chamados.</p>';
+                }
+            } else {
+                console.warn('⚠️ Nenhum chamado disponível');
+                console.log('🔍 Verificando por que não há chamados disponíveis...');
+                console.log('   - Total de chamados filtrados:', todosChamados.length);
+                console.log('   - Chamados Recente:', todosChamados.filter(c => c.status === 'Recente').length);
+                console.log('   - Chamados Em Aberto:', todosChamados.filter(c => c.status === 'Em Aberto').length);
+                console.log('   - Chamados sem prestadorId:', todosChamados.filter(c => !c.prestadorId).length);
+                
+                disponiveisList.innerHTML = 
+                    '<p class="text-center" style="padding: 40px; color: var(--gray-600);">Nenhum chamado disponível no momento.</p>';
+            }
+            
+            // Atualizar informações do usuário no header
+            if (user) {
+                const userNameEl = document.getElementById('userName');
+                const userAvatarEl = document.getElementById('userAvatar');
+                if (userNameEl) userNameEl.textContent = user.name || 'Técnico';
+                if (userAvatarEl) userAvatarEl.textContent = (user.name || 'T').charAt(0).toUpperCase();
+            }
+        }
+
+        /**
+         * Carrega os chamados atribuídos ao técnico
+         */
+        function loadMeusChamados() {
+            // Carregar usuário do localStorage
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                } catch (e) {
+                    console.error('Erro ao carregar usuário:', e);
+                }
+            }
+            if (!user) {
+                user = DataManager.get('currentUser');
+            }
+            
+            if (!user) {
+                console.error('Usuário não encontrado');
+                return;
+            }
+            
+            // Carregar TODOS os chamados do sistema (mesmo que admin e cliente veem)
+            chamadosManager.chamados = chamadosManager.loadChamados();
+            const todosChamadosSistema = chamadosManager.chamados;
+            
+            // Filtrar apenas os chamados atribuídos a este técnico
+            const meusChamados = todosChamadosSistema.filter(c => {
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                return tecnicoId === user.id;
+            });
+            
+            console.log('📋 Meus chamados (atribuídos a mim):', meusChamados.length);
+            
+            // Renderizar chamados em andamento inicialmente
+            const emAndamento = meusChamados.filter(c => {
+                const statusNormalizado = c.status === 'Em Andamento' ? 'Em andamento' : c.status;
+                return statusNormalizado === 'Em andamento';
+            });
+            const html = chamadosManager.renderChamadosList(emAndamento, 'prestador', 'chamadosList');
+            document.getElementById('meusChamadosList').innerHTML = html;
+
+            // Filtros
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                // Remover listeners antigos
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                
+                newBtn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    newBtn.classList.add('active');
+                    
+                    const filter = newBtn.dataset.filter;
+                    let filtered = meusChamados;
+                    if (filter === 'andamento') {
+                        filtered = meusChamados.filter(c => {
+                            const statusNormalizado = c.status === 'Em Andamento' ? 'Em andamento' : c.status;
+                            return statusNormalizado === 'Em andamento';
+                        });
+                    } else if (filter === 'concluidos') {
+                        filtered = meusChamados.filter(c => c.status === 'Concluído');
+                    }
+                    // Se filter === 'all', filtered já é meusChamados
+                    
+                    const filteredHtml = chamadosManager.renderChamadosList(filtered, 'prestador', 'chamadosList');
+                    document.getElementById('meusChamadosList').innerHTML = filteredHtml;
+                });
+            });
+        }
+        
+        /**
+         * Busca chamados disponíveis
+         */
+        function buscarDisponiveis() {
+            const termo = document.getElementById('searchDisponiveis').value.toLowerCase().trim();
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                } catch (e) {
+                    console.error('Erro ao carregar usuário:', e);
+                }
+            }
+            
+            if (!user) return;
+            
+            // Carregar TODOS os chamados do sistema
+            chamadosManager.chamados = chamadosManager.loadChamados();
+            const todosChamadosSistema = chamadosManager.chamados;
+            
+            // Filtrar disponíveis
+            let disponiveis = todosChamadosSistema.filter(c => {
+                const statusNormalizado = c.status === 'Recente' || c.status === 'Em Aberto' ? 'Aberto' : c.status;
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                
+                if (statusNormalizado !== 'Aberto' || tecnicoId) {
+                    return false;
+                }
+                
+                if (user.serviceType) {
+                    const chamadoTipo = c.tipo || (c.tipoDetalhado ? (c.tipoDetalhado.includes('Hardware') ? 'hardware' : 'software') : 'hardware');
+                    const userServiceCategory = user.serviceType.split(' - ')[0].trim().toLowerCase();
+                    if (userServiceCategory !== chamadoTipo) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            // Aplicar busca se houver termo
+            if (termo) {
+                disponiveis = disponiveis.filter(c => 
+                    c.protocolo.toLowerCase().includes(termo) ||
+                    (c.tipoDetalhado || c.tipo || '').toLowerCase().includes(termo) ||
+                    (c.solicitante || '').toLowerCase().includes(termo) ||
+                    (c.descricao || '').toLowerCase().includes(termo)
+                );
+            }
+            
+            const html = chamadosManager.renderChamadosList(disponiveis, 'prestador', 'chamadosListTemp');
+            document.getElementById('disponiveisList').innerHTML = html;
+        }
+        
+        /**
+         * Busca meus chamados
+         */
+        function buscarMeusChamados() {
+            const termo = document.getElementById('searchMeusChamados').value.toLowerCase().trim();
+            const usuarioLogado = localStorage.getItem('usuarioLogado');
+            let user = null;
+            if (usuarioLogado) {
+                try {
+                    user = JSON.parse(usuarioLogado);
+                } catch (e) {
+                    console.error('Erro ao carregar usuário:', e);
+                }
+            }
+            
+            if (!user) return;
+            
+            // Carregar TODOS os chamados do sistema
+            chamadosManager.chamados = chamadosManager.loadChamados();
+            const todosChamadosSistema = chamadosManager.chamados;
+            
+            // Filtrar meus chamados
+            let meusChamados = todosChamadosSistema.filter(c => {
+                const tecnicoId = c.tecnicoId !== undefined ? c.tecnicoId : c.prestadorId;
+                return tecnicoId === user.id;
+            });
+            
+            // Aplicar busca se houver termo
+            if (termo) {
+                meusChamados = meusChamados.filter(c => 
+                    c.protocolo.toLowerCase().includes(termo) ||
+                    (c.tipoDetalhado || c.tipo || '').toLowerCase().includes(termo) ||
+                    c.status.toLowerCase().includes(termo) ||
+                    (c.descricao || '').toLowerCase().includes(termo)
+                );
+            }
+            
+            const html = chamadosManager.renderChamadosList(meusChamados, 'prestador', 'chamadosList');
+            document.getElementById('meusChamadosList').innerHTML = html;
+        }
+        
+        // Event listeners para busca
+        document.getElementById('searchDisponiveis')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                buscarDisponiveis();
+            }
+        });
+        
+        document.getElementById('searchMeusChamados')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                buscarMeusChamados();
+            }
+        });
+    </script>
+</body>
+</html>
+
